@@ -1,0 +1,528 @@
+/* ==========================
+   CONFIGURAÇÃO GERAL
+========================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #111827;
+
+    color: #ffffff;
+
+}
+
+
+/* ==========================
+   MENU
+========================== */
+
+
+nav {
+
+    background: #050505;
+
+    padding: 18px;
+
+    text-align: center;
+
+    border-bottom: 2px solid #2563eb;
+
+}
+
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    margin: 0 20px;
+
+    font-weight: bold;
+
+    transition: .3s;
+
+}
+
+
+nav a:hover {
+
+    color: #2563eb;
+
+}
+
+
+
+/* ==========================
+   CABEÇALHO
+========================== */
+
+
+header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 25px 8%;
+
+    background: #1f2937;
+
+    border-bottom: 1px solid #374151;
+
+}
+
+
+.logo {
+
+    width: 90px;
+
+    height: 90px;
+
+    object-fit: contain;
+
+}
+
+
+
+header h2 {
+
+    margin: 0;
+
+    font-size: 28px;
+
+}
+
+
+header p {
+
+    color: #9ca3af;
+
+}
+
+
+
+
+
+/* ==========================
+   CONTAINER
+========================== */
+
+
+.container {
+
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: 40px auto;
+
+}
+
+
+
+
+/* ==========================
+   CARDS
+========================== */
+
+
+.card,
+.perfil-card {
+
+    background: #1f2937;
+
+    padding: 35px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+
+}
+
+
+
+
+h1 {
+
+    text-align: center;
+
+    color: white;
+
+}
+
+
+h2 {
+
+    color: #2563eb;
+
+}
+
+
+
+/* ==========================
+   FORMULÁRIOS
+========================== */
+
+
+form {
+
+    max-width: 600px;
+
+    margin: auto;
+
+}
+
+
+
+label {
+
+    font-weight: bold;
+
+    color: #d1d5db;
+
+}
+
+
+
+input,
+textarea {
+
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 8px;
+
+    background: #111827;
+
+    border: 1px solid #374151;
+
+    border-radius: 8px;
+
+    color: white;
+
+}
+
+
+input:focus,
+textarea:focus {
+
+    outline: none;
+
+    border-color: #2563eb;
+
+}
+
+
+
+/* ==========================
+   BOTÕES
+========================== */
+
+
+button {
+
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 25px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+
+button:hover {
+
+    background: #1d4ed8;
+
+    transform: scale(1.03);
+
+}
+
+
+
+
+/* ==========================
+   DASHBOARD
+========================== */
+
+
+.dashboard {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+
+}
+
+
+
+.stat-card {
+
+
+    background: #111827;
+
+    width: 250px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    border: 1px solid #374151;
+
+}
+
+
+
+.stat-card h1 {
+
+    color: #2563eb;
+
+    font-size: 45px;
+
+}
+
+
+
+
+/* ==========================
+   TABELA ALUNOS
+========================== */
+
+
+table {
+
+    width: 100%;
+
+    background: #1f2937;
+
+    border-collapse: collapse;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+}
+
+
+
+th {
+
+    background: #2563eb;
+
+    padding: 15px;
+
+}
+
+
+
+td {
+
+    padding: 15px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #374151;
+
+}
+
+
+
+
+/* ==========================
+   PERFIL ATLETA
+========================== */
+
+
+.foto-atleta {
+
+    width: 220px;
+
+    height: 220px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    display: block;
+
+    margin: auto;
+
+    border: 5px solid #2563eb;
+
+}
+
+
+
+.informacoes {
+
+    background: #111827;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    margin-top: 25px;
+
+}
+
+
+
+.historico {
+
+    margin-top: 25px;
+
+    background: #111827;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+}
+
+
+
+.historico li {
+
+    margin: 10px;
+
+    color: #d1d5db;
+
+}
+
+/* ==========================
+   CARDS DE ATLETAS
+========================== */
+
+
+.cards-atletas {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+    gap: 25px;
+
+}
+
+
+
+.atleta-card {
+
+    background: #1f2937;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.4);
+
+    border: 1px solid #374151;
+
+}
+
+
+
+.foto-card {
+
+    width: 140px;
+
+    height: 140px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 4px solid #2563eb;
+
+}
+
+
+
+.atleta-card h2 {
+
+    color: white;
+
+}
+
+
+
+.atleta-card p {
+
+    color: #d1d5db;
+
+}
+
+
+
+.acoes {
+
+    margin-top: 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+}
+
+
+
+.editar {
+
+    background: #6b7280;
+
+}
+
+
+
+.excluir {
+
+    background: #dc2626;
+
+}
+
+
+
+.excluir:hover {
+
+    background: #991b1b;
+
+}

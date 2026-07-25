@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Editar Atleta - Next Level Academy</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <a href="/">🏠 Início</a>
+
+    <a href="/alunos">👥 Alunos</a>
+
+    <a href="/cadastrar">➕ Cadastrar</a>
+
+</nav>
+
+
+
+
+<header>
+
+    <img src="/static/img/logo.png" class="logo">
+
+
+    <div>
+
+        <h2>Next Level Academy ⚽</h2>
+
+        <p>Editar informações do atleta</p>
+
+    </div>
+
+
+</header>
+
+
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<h1>
+    ✏️ Editar Atleta
+</h1>
+
+
+
+<form method="POST">
+
+
+<label>
+    Nome:
+</label>
+
+<br>
+
+<input 
+type="text" 
+name="nome" 
+value="{{ aluno.nome }}"
+required>
+
+<br><br>
+
+
+
+
+<label>
+    Data de nascimento:
+</label>
+
+<br>
+
+<input 
+type="date" 
+name="data_nascimento"
+value="{{ aluno.data_nascimento }}">
+
+<br><br>
+
+
+
+
+
+<label>
+    Telefone:
+</label>
+
+<br>
+
+<input 
+type="text" 
+name="telefone"
+value="{{ aluno.telefone }}">
+
+<br><br>
+
+
+
+
+
+<label>
+    Turma:
+</label>
+
+<br>
+
+<input 
+type="text" 
+name="turma"
+value="{{ aluno.turma }}">
+
+<br><br>
+
+
+
+
+
+<label>
+    Observações:
+</label>
+
+<br>
+
+<textarea name="observacoes">{{ aluno.observacoes }}</textarea>
+
+<br><br>
+
+
+
+
+
+<button type="submit">
+    💾 Salvar alterações
+</button>
+
+
+
+</form>
+
+
+<br>
+
+
+<a href="/alunos">
+
+    Voltar
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+
+</body>
+
+</html>

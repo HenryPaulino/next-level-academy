@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Next Level Academy</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body>
+
+
+
+<nav>
+
+<a href="/">🏠 Início</a>
+
+<a href="/alunos">👥 Atletas</a>
+
+<a href="/cadastrar">➕ Cadastro</a>
+
+</nav>
+
+
+
+
+<header>
+
+
+<img src="/static/img/logo.png" class="logo">
+
+
+<div>
+
+<h2>
+Next Level Academy ⚽
+</h2>
+
+
+<p>
+Formando atletas. Desenvolvendo talentos.
+</p>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+
+
+<h1>
+Bem-vindo à Next Level Academy 🚀
+</h1>
+
+
+<p style="text-align:center; color:#9ca3af;">
+
+Gestão inteligente de atletas, turmas e evolução esportiva.
+
+</p>
+
+
+
+
+<br>
+
+
+
+
+
+<div class="dashboard">
+
+
+
+<div class="stat-card">
+
+<h2>
+👥 Atletas
+</h2>
+
+
+<h1>
+{{ total_alunos }}
+</h1>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+
+<h2>
+⚽ Turmas
+</h2>
+
+
+<h1>
+{{ total_turmas }}
+</h1>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+<br><br>
+
+
+
+
+
+<div class="lista-alunos">
+
+
+<h2>
+🕒 Últimos atletas cadastrados
+</h2>
+
+
+
+<ul>
+
+
+{% for aluno in ultimos_alunos %}
+
+
+<li>
+
+{{ aluno.nome }}
+
+-
+
+{{ aluno.turma }}
+
+</li>
+
+
+{% else %}
+
+
+<li>
+
+Nenhum atleta cadastrado.
+
+</li>
+
+
+{% endfor %}
+
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+<div style="text-align:center;">
+
+
+
+<a href="/cadastrar">
+
+<button>
+
+➕ Novo Atleta
+
+</button>
+
+</a>
+
+
+
+
+<a href="/alunos">
+
+<button>
+
+📋 Ver Atletas
+
+</button>
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</body>
+
+</html>
