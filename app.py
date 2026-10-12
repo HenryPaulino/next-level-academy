@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from werkzeug.utils import secure_filename
 import os
 
+from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 
 app = Flask(__name__)
 
@@ -11,11 +12,10 @@ app = Flask(__name__)
 # CONFIGURAÇÕES
 # ==========================
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///alunos.db'
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///alunos.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 
-# Pasta das fotos
 UPLOAD_FOLDER = "static/fotos/alunos"
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
@@ -29,42 +29,70 @@ db = SQLAlchemy(app)
 # BANCO DE DADOS
 # ==========================
 
+
 class Aluno(db.Model):
 
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
 
-    nome = db.Column(db.String(100), nullable=False)
+    nome = db.Column(
+        db.String(100),
+        nullable=False
+    )
 
-    data_nascimento = db.Column(db.String(20), nullable=False)
 
-    telefone = db.Column(db.String(20), nullable=False)
+    data_nascimento = db.Column(
+        db.String(20),
+        nullable=False
+    )
 
-    turma = db.Column(db.String(50), nullable=False)
 
-    posicao = db.Column(db.String(50))
+    telefone = db.Column(
+        db.String(20),
+        nullable=False
+    )
 
-    categoria = db.Column(db.String(50))
 
-    data_entrada = db.Column(db.String(20))
+    turma = db.Column(
+        db.String(50),
+        nullable=False
+    )
 
-    observacoes = db.Column(db.Text)
 
-    foto = db.Column(db.String(200))
+    observacoes = db.Column(
+        db.Text
+    )
+
+
+    foto = db.Column(
+        db.String(200)
+    )
+
+
+
 
 
 # ==========================
 # INÍCIO
 # ==========================
 
+
 @app.route("/")
 def inicio():
 
     total_alunos = Aluno.query.count()
 
+
     alunos = Aluno.query.all()
 
-    total_turmas = len(
-        set([aluno.turma for aluno in alunos])
+
+    turmas = len(
+        set(
+            aluno.turma 
+            for aluno in alunos
+        )
     )
 
 
@@ -73,21 +101,26 @@ def inicio():
     ).limit(5).all()
 
 
+
     return render_template(
         "index.html",
         total_alunos=total_alunos,
-        total_turmas=total_turmas,
+        total_turmas=turmas,
         ultimos_alunos=ultimos_alunos
     )
 
 
 
+
+
 # ==========================
-# CADASTRAR ATLETA
+# CADASTRO
 # ==========================
 
-@app.route("/cadastrar", methods=["GET", "POST"])
+
+@app.route("/cadastrar", methods=["GET","POST"])
 def cadastrar():
+
 
     if request.method == "POST":
 
@@ -117,6 +150,7 @@ def cadastrar():
 
 
 
+
         novo_aluno = Aluno(
 
             nome=request.form["nome"],
@@ -134,9 +168,11 @@ def cadastrar():
         )
 
 
+
         db.session.add(novo_aluno)
 
         db.session.commit()
+
 
 
         return redirect("/alunos")
@@ -149,14 +185,20 @@ def cadastrar():
 
 
 
+
+
+
 # ==========================
-# LISTAR ALUNOS
+# LISTA DE ALUNOS
 # ==========================
+
 
 @app.route("/alunos")
 def alunos():
 
+
     lista_alunos = Aluno.query.all()
+
 
 
     return render_template(
@@ -166,14 +208,20 @@ def alunos():
 
 
 
+
+
+
 # ==========================
 # PERFIL DO ATLETA
 # ==========================
 
+
 @app.route("/perfil/<int:id>")
 def perfil(id):
 
+
     aluno = Aluno.query.get_or_404(id)
+
 
 
     return render_template(
@@ -183,14 +231,20 @@ def perfil(id):
 
 
 
+
+
+
 # ==========================
 # EDITAR
 # ==========================
 
-@app.route("/editar/<int:id>", methods=["GET", "POST"])
+
+@app.route("/editar/<int:id>", methods=["GET","POST"])
 def editar(id):
 
+
     aluno = Aluno.query.get_or_404(id)
+
 
 
     if request.method == "POST":
@@ -207,10 +261,13 @@ def editar(id):
         aluno.observacoes = request.form["observacoes"]
 
 
+
         db.session.commit()
 
 
+
         return redirect("/alunos")
+
 
 
 
@@ -221,28 +278,42 @@ def editar(id):
 
 
 
+
+
+
+
 # ==========================
 # EXCLUIR
 # ==========================
 
+
 @app.route("/excluir/<int:id>")
 def excluir(id):
+
 
     aluno = Aluno.query.get_or_404(id)
 
 
+
     db.session.delete(aluno)
 
+
     db.session.commit()
+
 
 
     return redirect("/alunos")
 
 
 
+
+
+
+
 # ==========================
 # CRIAR BANCO
 # ==========================
+
 
 with app.app_context():
 
@@ -251,8 +322,9 @@ with app.app_context():
 
 
 # ==========================
-# INICIAR SISTEMA
+# INICIAR
 # ==========================
+
 
 if __name__ == "__main__":
 
@@ -263,4 +335,7 @@ if __name__ == "__main__":
     )
 
 
-    app.run(debug=True)
+    app.run(
+        debug=True
+    )
+
