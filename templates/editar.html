@@ -1,175 +1,18 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block titulo %}Editar {{ aluno.nome }}{% endblock %}
 
-    <title>Editar Atleta - Next Level Academy</title>
-
-    <link rel="stylesheet" href="/static/style.css">
-
-</head>
-
-
-<body>
-
-
-<nav>
-
-    <a href="/">🏠 Início</a>
-
-    <a href="/alunos">👥 Alunos</a>
-
-    <a href="/cadastrar">➕ Cadastrar</a>
-
-</nav>
-
-
-
-
-<header>
-
-    <img src="/static/img/logo.png" class="logo">
-
-
+{% block conteudo %}
+<div class="pagina-cabecalho">
     <div>
-
-        <h2>Next Level Academy ⚽</h2>
-
-        <p>Editar informações do atleta</p>
-
+        <h1>Editar atleta</h1>
+        <p class="subtitulo">{{ aluno.nome }}</p>
     </div>
-
-
-</header>
-
-
-
-
-
-<div class="container">
-
-
-<div class="card">
-
-
-<h1>
-    ✏️ Editar Atleta
-</h1>
-
-
-
-<form method="POST">
-
-
-<label>
-    Nome:
-</label>
-
-<br>
-
-<input 
-type="text" 
-name="nome" 
-value="{{ aluno.nome }}"
-required>
-
-<br><br>
-
-
-
-
-<label>
-    Data de nascimento:
-</label>
-
-<br>
-
-<input 
-type="date" 
-name="data_nascimento"
-value="{{ aluno.data_nascimento }}">
-
-<br><br>
-
-
-
-
-
-<label>
-    Telefone:
-</label>
-
-<br>
-
-<input 
-type="text" 
-name="telefone"
-value="{{ aluno.telefone }}">
-
-<br><br>
-
-
-
-
-
-<label>
-    Turma:
-</label>
-
-<br>
-
-<input 
-type="text" 
-name="turma"
-value="{{ aluno.turma }}">
-
-<br><br>
-
-
-
-
-
-<label>
-    Observações:
-</label>
-
-<br>
-
-<textarea name="observacoes">{{ aluno.observacoes }}</textarea>
-
-<br><br>
-
-
-
-
-
-<button type="submit">
-    💾 Salvar alterações
-</button>
-
-
-
-</form>
-
-
-<br>
-
-
-<a href="/alunos">
-
-    Voltar
-
-</a>
-
-
-
 </div>
 
-
-</div>
-
-
-
-</body>
-
-</html>
+<section class="painel painel-formulario">
+    {% set voltar = url_for('perfil', id=aluno.id) %}
+    {% set texto_botao = 'Salvar alterações' %}
+    {% include "_formulario.html" %}
+</section>
+{% endblock %}

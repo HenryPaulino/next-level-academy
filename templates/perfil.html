@@ -1,183 +1,56 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-
-<title>Perfil do Atleta - Next Level Academy</title>
-
-<link rel="stylesheet" href="/static/style.css">
-
-</head>
-
-
-<body>
-
-
-<nav>
-
-<a href="/">🏠 Início</a>
-
-<a href="/alunos">👥 Alunos</a>
-
-<a href="/cadastrar">➕ Cadastrar</a>
-
-</nav>
-
-
-
-
-<header>
-
-<img src="/static/img/logo.png" class="logo">
-
-
-<div>
-
-<h2>Next Level Academy ⚽</h2>
-
-<p>Perfil do Atleta</p>
-
-</div>
-
-
-</header>
-
-
-
-
-
-<div class="container">
-
-
-<div class="perfil-card">
-
-
-
-{% if aluno.foto %}
-
-<img src="/static/fotos/alunos/{{ aluno.foto }}" class="foto-atleta">
-
-{% else %}
-
-<img src="/static/img/perfil.png" class="foto-atleta">
-
-{% endif %}
-
-
-
-
-
-<h1>
-{{ aluno.nome }}
-</h1>
-
-
-
-<div class="informacoes">
-
-
-<p>
-<strong>🎂 Data de nascimento:</strong>
-{{ aluno.data_nascimento }}
-</p>
-
-
-
-<p>
-<strong>⚽ Turma:</strong>
-{{ aluno.turma }}
-</p>
-
-
-
-<p>
-<strong>🏆 Categoria:</strong>
-{{ aluno.categoria }}
-</p>
-
-
-
-<p>
-<strong>🥅 Posição:</strong>
-{{ aluno.posicao }}
-</p>
-
-
-
-<p>
-<strong>📅 Entrada na academia:</strong>
-{{ aluno.data_entrada }}
-</p>
-
-
-
-<p>
-<strong>📱 Telefone:</strong>
-{{ aluno.telefone }}
-</p>
-
-
-
-<p>
-<strong>📝 Observações:</strong>
-{{ aluno.observacoes }}
-</p>
-
-
-
-</div>
-
-
-
-
-
-<div class="historico">
-
-
-<h2>
-📚 Histórico do atleta
-</h2>
-
-
-
-<ul>
-
-<li>
-Atleta cadastrado na Next Level Academy
-</li>
-
-
-<li>
-Participante da categoria {{ aluno.categoria }}
-</li>
-
-
-<li>
-Posição: {{ aluno.posicao }}
-</li>
-
-
-<li>
-Entrada: {{ aluno.data_entrada }}
-</li>
-
-
-</ul>
-
-
-
-</div>
-
-
-
-</div>
-
-
-</div>
-
-
-
-
-</body>
-
-</html>
+{% extends "base.html" %}
+
+{% block titulo %}{{ aluno.nome }}{% endblock %}
+
+{% block conteudo %}
+<a href="{{ url_for('alunos') }}" class="link voltar">← Voltar para atletas</a>
+
+<section class="perfil">
+    <div class="perfil-capa"></div>
+
+    <div class="perfil-cabecalho">
+        {% set classe_avatar = 'avatar-perfil' %}
+        {% include "_avatar.html" %}
+        <div class="perfil-nome">
+            <h1>{{ aluno.nome }}</h1>
+            <div class="etiquetas">
+                <span class="etiqueta">{{ aluno.turma }}</span>
+                {% if aluno.categoria %}<span class="etiqueta etiqueta-verde">{{ aluno.categoria }}</span>{% endif %}
+                {% if aluno.posicao %}<span class="etiqueta etiqueta-cinza">{{ aluno.posicao }}</span>{% endif %}
+            </div>
+        </div>
+        <div class="perfil-acoes">
+            <a href="{{ url_for('editar', id=aluno.id) }}" class="btn btn-primario">Editar</a>
+            <form action="{{ url_for('excluir', id=aluno.id) }}" method="POST"
+                  onsubmit='return confirm({{ ("Deseja excluir " ~ aluno.nome ~ "? Esta ação não pode ser desfeita.")|tojson }})'>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-perigo">Excluir</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="perfil-dados">
+        <div class="dado">
+            <span>🎂 Nascimento</span>
+            <strong>{{ aluno.data_nascimento|data_br }}{% if aluno.idade is not none %} · {{ aluno.idade }} anos{% endif %}</strong>
+        </div>
+        <div class="dado">
+            <span>📅 Entrada na academia</span>
+            <strong>{{ aluno.data_entrada|data_br }}</strong>
+        </div>
+        <div class="dado">
+            <span>📱 Telefone</span>
+            <strong>{{ aluno.telefone }}</strong>
+        </div>
+        <div class="dado">
+            <span>🥅 Posição</span>
+            <strong>{{ aluno.posicao or '—' }}</strong>
+        </div>
+    </div>
+
+    <div class="perfil-observacoes">
+        <h2>📝 Observações</h2>
+        <p>{{ aluno.observacoes or 'Nenhuma observação registrada.' }}</p>
+    </div>
+</section>
+{% endblock %}

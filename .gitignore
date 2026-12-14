@@ -1,7 +1,19 @@
+# Ambiente virtual
 venv/
+.venv/
+
+# Python
 __pycache__/
 *.pyc
 
-alunos.db
+# Banco de dados e configuracoes locais
+instance/
+*.db
+.env
 
+# Fotos dos alunos (dados pessoais - nunca versionar)
 static/fotos/alunos/*
+!static/fotos/alunos/.gitkeep
+
+# Testes
+.pytest_cache/
