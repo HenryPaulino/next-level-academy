@@ -4,6 +4,8 @@ Sistema web para gestão de atletas de uma academia de futebol: cadastro, perfil
 
 Feito com **Python + Flask + SQLite**.
 
+O projeto foi desenvolvido pensando em uma rotina real de uma academia esportiva.
+
 ![Painel inicial](docs/screenshots/inicio.png)
 
 ## 📸 Telas
@@ -95,3 +97,11 @@ O sistema guarda dados pessoais de atletas, muitos deles menores de idade. Por i
 - Veja os pacotes desatualizados com `pip list --outdated`. Atualize, rode os testes e só então atualize o `requirements.txt` (`pip freeze > requirements.txt`, salvando o arquivo em **UTF-8**).
 - O Dependabot (em `.github/dependabot.yml`) abre pedidos de atualização automaticamente no GitHub.
 - Os testes rodam sozinhos a cada envio ao GitHub (GitHub Actions).
+
+## 🧑‍💻 Desenvolvedor
+
+**Henry Paulino**
+
+Estudante de Análise e Desenvolvimento de Sistemas.
+
+Focado em Python, desenvolvimento web e análise de dados.
