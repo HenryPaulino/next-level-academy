@@ -1,187 +1,80 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block titulo %}Atletas{% endblock %}
 
-<title>Atletas - Next Level Academy</title>
-
-<link rel="stylesheet" href="/static/style.css">
-
-</head>
-
-
-<body>
-
-
-<nav>
-
-<a href="/">🏠 Início</a>
-
-<a href="/alunos">👥 Atletas</a>
-
-<a href="/cadastrar">➕ Cadastro</a>
-
-</nav>
-
-
-
-<header>
-
-<img src="/static/img/logo.png" class="logo">
-
-
-<div>
-
-<h2>Next Level Academy ⚽</h2>
-
-<p>Lista de atletas cadastrados</p>
-
+{% block conteudo %}
+<div class="pagina-cabecalho">
+    <div>
+        <h1>Atletas</h1>
+        <p class="subtitulo">{{ pagina.total }} atleta{{ 's' if pagina.total != 1 }} encontrado{{ 's' if pagina.total != 1 }}</p>
+    </div>
+    <a href="{{ url_for('cadastrar') }}" class="btn btn-primario">+ Novo atleta</a>
 </div>
 
+<form method="GET" class="filtros">
+    <input type="search" name="busca" value="{{ busca }}" placeholder="Buscar por nome, posição ou categoria...">
+    <select name="turma">
+        <option value="">Todas as turmas</option>
+        {% for t in turmas %}
+        <option value="{{ t }}" {{ 'selected' if t == turma_atual }}>{{ t }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primario">Filtrar</button>
+    {% if busca or turma_atual %}
+    <a href="{{ url_for('alunos') }}" class="btn btn-fantasma">Limpar</a>
+    {% endif %}
+</form>
 
-</header>
+{% if pagina.items %}
+<div class="grade-atletas">
+    {% for aluno in pagina.items %}
+    <article class="atleta-card">
+        <a href="{{ url_for('perfil', id=aluno.id) }}" class="atleta-topo">
+            {% set classe_avatar = 'avatar-grande' %}
+            {% include "_avatar.html" %}
+            <h2>{{ aluno.nome }}</h2>
+        </a>
 
+        <div class="etiquetas">
+            <span class="etiqueta">{{ aluno.turma }}</span>
+            {% if aluno.categoria %}<span class="etiqueta etiqueta-verde">{{ aluno.categoria }}</span>{% endif %}
+            {% if aluno.posicao %}<span class="etiqueta etiqueta-cinza">{{ aluno.posicao }}</span>{% endif %}
+        </div>
 
+        <div class="acoes">
+            <a href="{{ url_for('perfil', id=aluno.id) }}" class="btn btn-fantasma btn-pequeno">Perfil</a>
+            <a href="{{ url_for('editar', id=aluno.id) }}" class="btn btn-fantasma btn-pequeno">Editar</a>
+            <form action="{{ url_for('excluir', id=aluno.id) }}" method="POST"
+                  onsubmit='return confirm({{ ("Deseja excluir " ~ aluno.nome ~ "? Esta ação não pode ser desfeita.")|tojson }})'>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-perigo btn-pequeno">Excluir</button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</div>
 
-
-
-<div class="container">
-
-
-<h1>
-👥 Atletas
-</h1>
-
-
-
-
-
-<div class="cards-atletas">
-
-
-
-{% for aluno in alunos %}
-
-
-
-<div class="atleta-card">
-
-
-
-{% if aluno.foto %}
-
-<img src="/static/fotos/alunos/{{ aluno.foto }}" class="foto-card">
-
-{% else %}
-
-<img src="/static/img/perfil.png" class="foto-card">
-
+{% if pagina.pages > 1 %}
+<nav class="paginacao">
+    {% if pagina.has_prev %}
+    <a href="{{ url_for('alunos', page=pagina.prev_num, busca=busca, turma=turma_atual) }}" class="btn btn-fantasma btn-pequeno">← Anterior</a>
+    {% endif %}
+    <span>Página {{ pagina.page }} de {{ pagina.pages }}</span>
+    {% if pagina.has_next %}
+    <a href="{{ url_for('alunos', page=pagina.next_num, busca=busca, turma=turma_atual) }}" class="btn btn-fantasma btn-pequeno">Próxima →</a>
+    {% endif %}
+</nav>
 {% endif %}
 
-
-
-
-
-<h2>
-
-{{ aluno.nome }}
-
-</h2>
-
-
-
-
-<p>
-⚽ {{ aluno.turma }}
-</p>
-
-
-
-<p>
-🏆 {{ aluno.categoria }}
-</p>
-
-
-
-<p>
-🥅 {{ aluno.posicao }}
-</p>
-
-
-
-
-<div class="acoes">
-
-
-<a href="/perfil/{{ aluno.id }}">
-
-<button>
-
-👤 Perfil
-
-</button>
-
-</a>
-
-
-
-
-<a href="/editar/{{ aluno.id }}">
-
-<button class="editar">
-
-✏️ Editar
-
-</button>
-
-</a>
-
-
-
-
-<a href="/excluir/{{ aluno.id }}"
-onclick="return confirm('Deseja excluir este atleta?')">
-
-<button class="excluir">
-
-🗑️ Excluir
-
-</button>
-
-</a>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
 {% else %}
-
-
-<h2>
-Nenhum atleta cadastrado.
-</h2>
-
-
-{% endfor %}
-
-
-
-
-
+<div class="painel vazio">
+    {% if busca or turma_atual %}
+    <p>Nenhum atleta encontrado com esses filtros.</p>
+    <a href="{{ url_for('alunos') }}" class="btn btn-fantasma">Limpar filtros</a>
+    {% else %}
+    <p>Nenhum atleta cadastrado ainda.</p>
+    <a href="{{ url_for('cadastrar') }}" class="btn btn-primario">Cadastrar o primeiro atleta</a>
+    {% endif %}
 </div>
-
-
-</div>
-
-
-
-
-</body>
-
-</html>
+{% endif %}
+{% endblock %}

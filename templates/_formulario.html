@@ -1,0 +1,73 @@
+{# Formulário compartilhado entre cadastro e edição. Espera a variável "aluno". #}
+<form method="POST" enctype="multipart/form-data" class="formulario">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <fieldset>
+        <legend>Dados pessoais</legend>
+
+        <label for="nome">Nome completo *</label>
+        <input type="text" id="nome" name="nome" value="{{ aluno.nome or '' }}" maxlength="100" required>
+
+        <div class="linha">
+            <div>
+                <label for="data_nascimento">Data de nascimento *</label>
+                <input type="date" id="data_nascimento" name="data_nascimento" value="{{ aluno.data_nascimento or '' }}" required>
+            </div>
+            <div>
+                <label for="telefone">Telefone *</label>
+                <input type="tel" id="telefone" name="telefone" value="{{ aluno.telefone or '' }}" placeholder="(44) 99999-9999" maxlength="20" required>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Dados esportivos</legend>
+
+        <div class="linha">
+            <div>
+                <label for="turma">Turma *</label>
+                <input type="text" id="turma" name="turma" value="{{ aluno.turma or '' }}" placeholder="Ex: Manhã, Tarde, Noite" maxlength="50" required>
+            </div>
+            <div>
+                <label for="categoria">Categoria</label>
+                <input type="text" id="categoria" name="categoria" value="{{ aluno.categoria or '' }}" placeholder="Ex: Sub-13, Sub-15, Sub-17" maxlength="50">
+            </div>
+        </div>
+
+        <div class="linha">
+            <div>
+                <label for="posicao">Posição</label>
+                <input type="text" id="posicao" name="posicao" value="{{ aluno.posicao or '' }}" placeholder="Ex: Atacante, Goleiro, Ala" maxlength="50">
+            </div>
+            <div>
+                <label for="data_entrada">Entrada na academia</label>
+                <input type="date" id="data_entrada" name="data_entrada" value="{{ aluno.data_entrada or '' }}">
+            </div>
+        </div>
+
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" name="observacoes" rows="4" placeholder="Características, histórico, informações...">{{ aluno.observacoes or '' }}</textarea>
+    </fieldset>
+
+    <fieldset>
+        <legend>Foto</legend>
+
+        {% if aluno.foto %}
+        <div class="foto-atual">
+            <img src="{{ url_for('static', filename='fotos/alunos/' ~ aluno.foto) }}" alt="Foto atual" class="avatar avatar-grande">
+            <label class="checkbox">
+                <input type="checkbox" name="remover_foto" value="1"> Remover foto atual
+            </label>
+        </div>
+        {% endif %}
+
+        <label for="foto">{{ 'Trocar foto' if aluno.foto else 'Foto do atleta' }}</label>
+        <input type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/gif,image/webp">
+        <small>PNG, JPG, GIF ou WEBP · máximo 5 MB</small>
+    </fieldset>
+
+    <div class="formulario-acoes">
+        <a href="{{ voltar }}" class="btn btn-fantasma">Cancelar</a>
+        <button type="submit" class="btn btn-primario">{{ texto_botao }}</button>
+    </div>
+</form>

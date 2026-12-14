@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Next Level Academy{% endblock %} · Next Level Academy</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% if current_user.is_authenticated %}
+<header class="topo">
+    <a href="{{ url_for('inicio') }}" class="marca">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Next Level Academy">
+        <span>Next Level <strong>Academy</strong></span>
+    </a>
+
+    {% set rota = request.endpoint %}
+    <nav class="menu">
+        <a href="{{ url_for('inicio') }}" class="{{ 'ativo' if rota == 'inicio' }}">Início</a>
+        <a href="{{ url_for('alunos') }}" class="{{ 'ativo' if rota in ('alunos', 'perfil', 'editar') }}">Atletas</a>
+        <a href="{{ url_for('cadastrar') }}" class="{{ 'ativo' if rota == 'cadastrar' }}">Novo atleta</a>
+    </nav>
+
+    <form action="{{ url_for('logout') }}" method="POST" class="sair">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="usuario">{{ current_user.usuario }}</span>
+        <button type="submit" class="btn btn-fantasma btn-pequeno">Sair</button>
+    </form>
+</header>
+{% endif %}
+
+<main class="container">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+        <div class="avisos">
+            {% for categoria, mensagem in mensagens %}
+            <div class="aviso aviso-{{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block conteudo %}{% endblock %}
+</main>
+
+<footer class="rodape">
+    Next Level Academy · Formando atletas. Desenvolvendo talentos.
+</footer>
+
+</body>
+</html>
